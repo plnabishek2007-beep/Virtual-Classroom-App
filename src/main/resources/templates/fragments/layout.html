@@ -1,0 +1,37 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title th:text="${title}+' | VirtuClass'">VirtuClass</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+  <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+<aside th:fragment="sidebar(active)" class="sidebar">
+  <div class="brand"><span class="brand-mark">V</span> VirtuClass</div>
+  <nav>
+    <a th:classappend="${active=='dashboard'}?'active'" class="nav-link" th:href="@{/dashboard}">▦ Dashboard</a>
+    <a th:classappend="${active=='classrooms'}?'active'" class="nav-link" th:href="@{/classrooms}">◫ My Classrooms</a>
+    <a th:classappend="${active=='live'}?'active'" class="nav-link" th:href="@{/live}">● Live Classes</a>
+    <a th:classappend="${active=='assignments'}?'active'" class="nav-link" th:href="@{/assignments}">▤ Assignments</a>
+    <a th:classappend="${active=='attendance'}?'active'" class="nav-link" th:href="@{/attendance}">✓ Attendance</a>
+    <a th:classappend="${active=='materials'}?'active'" class="nav-link" th:href="@{/materials}">⌑ Materials</a>
+    <a th:classappend="${active=='recordings'}?'active'" class="nav-link" th:href="@{/recordings}">▶ Recordings</a>
+    <a th:classappend="${active=='chat'}?'active'" class="nav-link" th:href="@{/chat}">◌ Chat</a>
+    <a th:classappend="${active=='whiteboard'}?'active'" class="nav-link" th:href="@{/whiteboard}">✎ Whiteboard</a>
+    <a th:classappend="${active=='calendar'}?'active'" class="nav-link" th:href="@{/calendar}">▣ Calendar</a>
+    <a th:classappend="${active=='notifications'}?'active'" class="nav-link" th:href="@{/notifications}">♢ Notifications</a>
+    <a th:classappend="${active=='analytics'}?'active'" class="nav-link" th:href="@{/analytics}">↗ Analytics</a>
+    <a th:classappend="${active=='polls'}?'active'" class="nav-link" th:href="@{/polls}">? Polls</a>
+    <a th:classappend="${active=='profile'}?'active'" class="nav-link" th:href="@{/profile}">◎ Profile</a>
+  </nav>
+</aside>
+<header th:fragment="topbar(user)" class="topbar">
+  <button class="btn btn-secondary mobile-menu" onclick="toggleSidebar()">☰</button>
+  <div></div>
+  <div class="top-actions"><a th:href="@{/notifications}">♢</a><strong th:text="${user.name}">User</strong>
+    <form th:action="@{/logout}" method="post" style="margin:0"><button class="btn btn-secondary" type="submit">Sign out</button></form>
+  </div>
+</header>
+</body>
+</html>

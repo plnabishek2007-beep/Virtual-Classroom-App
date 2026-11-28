@@ -1,0 +1,9 @@
+<!doctype html><html xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/layout :: head('Admin Dashboard')}"></head><body>
+<div class="app-shell"><aside th:replace="~{fragments/layout :: sidebar('dashboard')}"></aside><main class="main"><header th:replace="~{fragments/layout :: topbar(${user})}"></header><div class="content">
+<div class="page-head"><div><small>ADMIN CONTROL CENTER</small><h1>System overview</h1></div><a class="btn" th:href="@{/classrooms/new}">+ New classroom</a></div>
+<div class="stats-grid">
+<div class="stat-card"><strong th:text="${studentCount}">0</strong><span>Total students</span></div><div class="stat-card"><strong th:text="${teacherCount}">0</strong><span>Total teachers</span></div>
+<div class="stat-card"><strong th:text="${classrooms.size()}">0</strong><span>Total classrooms</span></div><div class="stat-card"><strong th:text="${activeCount}">0</strong><span>Active classrooms</span></div>
+</div><div class="grid-2" style="margin-top:18px"><div class="card"><h3>Recent classrooms</h3><div class="table-wrap"><table class="data-table"><tr><th>Name</th><th>Teacher</th><th>Status</th></tr><tr th:each="c:${classrooms}"><td th:text="${c.name}"></td><td th:text="${c.teacher.name}"></td><td><span class="badge" th:text="${c.status}"></span></td></tr></table></div></div>
+<div class="card"><h3>Platform activity</h3><p><strong th:text="${submissionCount}">0</strong> submissions</p><p><strong th:text="${attendanceCount}">0</strong> attendance records</p><p><strong th:text="${assignments.size()}">0</strong> assignments</p></div></div>
+</div></main></div></body></html>
